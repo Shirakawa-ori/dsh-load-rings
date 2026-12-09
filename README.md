@@ -77,6 +77,16 @@ dsh plugin --profile web add https://github.com/Shirakawa-ori/dsh-load-rings
 
 安装后重启 `dsh web`，任意会话的输入框下方会出现这一行。
 
+## 卸载
+
+```bash
+dsh plugin --profile web remove dsh-load-rings
+```
+
+`remove` 会同时移除 profile 的依赖与对应的层；之后重启 `dsh web` 即可。
+如果当初是从仓库安装的，把包名换成 `github:Shirakawa-ori/dsh-load-rings` 或仓库
+地址即可。
+
 ## 实现说明
 
 - CPU 与内存来自 Node 的 `os` 模块，按核心时间差分计算，1 秒采样。

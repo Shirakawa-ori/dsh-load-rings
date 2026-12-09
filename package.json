@@ -59,7 +59,8 @@
     "monitor"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": ">=0.2.2-alpha.2 <0.3.0"
   },
   "license": "WTFPL"
 }
