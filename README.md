@@ -3,6 +3,8 @@
 DeepSeek Harness 的服务端硬件负载环：在输入框下方用四个环显示 **运行 DSH 的那台机器** 的
 CPU、内存、GPU 与显存占用，鼠标悬停可看精确数值。
 
+![四个环与悬停面板示意图](assets/diagram.png)
+
 ## 为什么是服务端
 
 浏览器页面读不到服务端硬件。所以这个插件分成两半：
@@ -81,4 +83,6 @@ dsh plugin --profile web add link:/path/to/dsh-load-rings
 
 ## License
 
-MIT
+[WTFPL](LICENSE) — Do What The Fuck You Want To Public License, Version 2。
+
+你爱干啥干啥：可以随意使用、修改、分发、闭源或商用，不需要署名，也不附带任何担保。

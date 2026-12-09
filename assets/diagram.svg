@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470" role="img" aria-label="Four rings under the composer, with a hover panel">
+  <rect width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- composer card -->
+  <rect x="70" y="54" width="940" height="96" rx="18" fill="#FFFFFF" stroke="#CBD2DB" stroke-width="2" stroke-dasharray="7 7"/>
+  <text x="104" y="112" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="20" fill="#A6AEBA">发消息或创建任务，/ 调用指令，@ 文件或对话</text>
+
+  <!-- one statistics row: built-in readings, then the four rings -->
+  <g font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="18" fill="#6B7280">
+    <text x="70" y="205">8 轮 240 步 · 112 tok/s</text>
+    <text x="290" y="205">55M tok · 缓存命中 99%</text>
+
+    <circle cx="548" cy="198" r="9" fill="none" stroke="#CBD2DB" stroke-width="3"/>
+    <circle cx="548" cy="198" r="9" fill="none" stroke="#6B7280" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="19.2 56.5" transform="rotate(-90 548 198)"/>
+    <text x="566" y="205">34%</text>
+
+    <rect x="620" y="186" width="1.5" height="20" rx="0.75" fill="#CBD2DB"/>
+
+    <text x="642" y="205">CPU</text>
+    <circle cx="694" cy="198" r="9" fill="none" stroke="#CBD2DB" stroke-width="3"/>
+    <circle cx="694" cy="198" r="9" fill="none" stroke="#3E86BE" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="23.8 56.5" transform="rotate(-90 694 198)"/>
+
+    <text x="722" y="205">RAM</text>
+    <circle cx="774" cy="198" r="9" fill="none" stroke="#CBD2DB" stroke-width="3"/>
+    <circle cx="774" cy="198" r="9" fill="none" stroke="#E0A33B" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="50.9 56.5" transform="rotate(-90 774 198)"/>
+
+    <text x="802" y="205">GPU</text>
+    <circle cx="854" cy="198" r="9" fill="none" stroke="#CBD2DB" stroke-width="3"/>
+    <circle cx="854" cy="198" r="9" fill="none" stroke="#3E86BE" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="11.3 56.5" transform="rotate(-90 854 198)"/>
+
+    <text x="882" y="205">vRAM</text>
+    <circle cx="942" cy="198" r="9" fill="none" stroke="#CBD2DB" stroke-width="3"/>
+    <text x="960" y="205">820M</text>
+  </g>
+
+  <!-- hover panel -->
+  <path d="M 760 216 L 760 272" stroke="#CBD2DB" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g font-family="Microsoft YaHei, Segoe UI, sans-serif">
+    <rect x="620" y="276" width="390" height="164" rx="10" fill="#F7F8FA" stroke="#DDE2E8" stroke-width="1.5"/>
+    <g font-size="16" fill="#6B7280">
+      <text x="644" y="308">主机</text><text x="986" y="308" text-anchor="end" fill="#374151">server-a</text>
+      <text x="644" y="336">系统</text><text x="986" y="336" text-anchor="end" fill="#374151">linux/x64 · 16 核</text>
+      <text x="644" y="364">CPU</text><text x="986" y="364" text-anchor="end" fill="#374151">42%</text>
+      <text x="644" y="392">RAM</text><text x="986" y="392" text-anchor="end" fill="#374151">11.7/32.0G (37%)</text>
+      <text x="644" y="420">GPU</text><text x="986" y="420" text-anchor="end" fill="#374151">NVIDIA GeForce RTX 4090</text>
+    </g>
+  </g>
+
+  <!-- caption -->
+  <g font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="16" fill="#9AA3AF">
+    <text x="70" y="300">四个环依次是</text>
+    <text x="70" y="326">CPU / RAM / GPU / vRAM</text>
+    <text x="70" y="364">数据取自运行 DSH 的机器，</text>
+    <text x="70" y="390">远程浏览器看到的是服务端，</text>
+    <text x="70" y="416">不是访客自己的电脑。</text>
+    <text x="70" y="452">示意图，非真实界面截图。</text>
+  </g>
+</svg>
