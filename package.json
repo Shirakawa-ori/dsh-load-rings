@@ -3,7 +3,8 @@
   "version": "1.1.0",
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-privacy.mjs && node scripts/smoke.mjs"
+    "check": "node scripts/check-privacy.mjs && node scripts/smoke.mjs",
+    "badges": "node scripts/badges.mjs"
   },
   "description": "Shows the CPU, memory and GPU load of the machine that runs DSH as three rings under the composer, with VRAM and exact figures in the hover panel.",
   "author": "Shirakawa-ori",

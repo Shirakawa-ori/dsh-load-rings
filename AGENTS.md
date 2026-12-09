@@ -15,6 +15,7 @@ CPU、内存、GPU 占用，悬停/点按看显存与精确值。仓库是插件
 | `client.js` | Client 半：浏览器里渲染三个环与面板，含 i18n 词典 |
 | `scripts/check-privacy.mjs` | 提交前的隐私/脱敏检查 |
 | `scripts/smoke.mjs` | Host 路由冒烟检查（假 ctx + 真实请求） |
+| `scripts/badges.mjs` | 生成 README 的圆环徽章（npm/license/stars/downloads） |
 | `scripts/hooks/pre-commit` | 提交时自动跑上面两个检查 |
 | `.agent-workspace/` | 中间产物目录（临时脚本、抓样、截图、草稿），被 git 忽略 |
 | `cordis.patch.yml` | bundle 加载补丁 |

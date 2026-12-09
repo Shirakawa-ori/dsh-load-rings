@@ -1,5 +1,10 @@
 # dsh-load-rings
 
+[![npm](assets/badges/npm.svg)](https://www.npmjs.com/package/dsh-load-rings)
+[![license](assets/badges/license.svg)](LICENSE)
+[![stars](assets/badges/stars.svg)](https://github.com/Shirakawa-ori/dsh-load-rings)
+[![downloads](assets/badges/downloads.svg)](https://www.npmjs.com/package/dsh-load-rings)
+
 DeepSeek Harness 的服务端硬件负载环：在输入框下方用三个环显示 **运行 DSH 的那台机器** 的
 CPU、内存与 GPU 占用；鼠标悬停（或触摸点按）可看显存与精确数值。
 
@@ -112,6 +117,7 @@ dsh plugin --profile web remove dsh-load-rings
 
 ```bash
 npm run check   # 隐私脱敏 + Host 路由冒烟；pre-commit 钩子会自动执行
+npm run badges  # 刷新 README 的圆环徽章（npm / license / stars / downloads）
 ```
 
 ## License
