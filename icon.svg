@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Server load rings">
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <circle cx="11" cy="11" r="5" stroke="#CBD2DB"/>
+    <circle cx="11" cy="11" r="5" stroke="#3E86BE" stroke-dasharray="23.56 31.42" transform="rotate(-90 11 11)"/>
+    <circle cx="25" cy="11" r="5" stroke="#CBD2DB"/>
+    <circle cx="25" cy="11" r="5" stroke="#3E86BE" stroke-dasharray="15.71 31.42" transform="rotate(-90 25 11)"/>
+    <circle cx="11" cy="25" r="5" stroke="#CBD2DB"/>
+    <circle cx="11" cy="25" r="5" stroke="#3E86BE" stroke-dasharray="9.42 31.42" transform="rotate(-90 11 25)"/>
+    <circle cx="25" cy="25" r="5" stroke="#CBD2DB"/>
+    <circle cx="25" cy="25" r="5" stroke="#3E86BE" stroke-dasharray="6.28 31.42" transform="rotate(-90 25 25)"/>
+  </g>
+</svg>

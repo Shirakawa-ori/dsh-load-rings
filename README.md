@@ -1,0 +1,84 @@
+# dsh-load-rings
+
+DeepSeek Harness 的服务端硬件负载环：在输入框下方用四个环显示 **运行 DSH 的那台机器** 的
+CPU、内存、GPU 与显存占用，鼠标悬停可看精确数值。
+
+## 为什么是服务端
+
+浏览器页面读不到服务端硬件。所以这个插件分成两半：
+
+- **Host 半**（`index.js`）在 DSH 进程内采样宿主机，注册一个只读路由
+  `GET /api/plugin/dsh-load-rings/stats`；
+- **Client 半**（`client.js`）在输入框下方轮询该路由并渲染。
+
+因此无论从本机打开 `http://127.0.0.1:3080`，还是从另一台电脑访问同一个 DSH，
+看到的都是**服务端**的数字，而不是浏览者自己电脑的。
+
+## 显示内容
+
+```
+│  CPU ◯   RAM ◯   GPU ◯   vRAM 820M
+```
+
+四个环依次对应 CPU 利用率、内存占用、GPU 利用率、显存占用，环的形状与输入框下方
+自带的上下文仪表一致（14px、2px 线宽、同色）。
+
+悬停这一行弹出精确读数：
+
+```
+主机      server-a
+系统      win32/x64 · 8 核
+CPU       25%
+RAM       6.8/7.6G (90%)
+GPU       NVIDIA GeForce RTX 4090
+vRAM      820M 共享
+DSH 进程   458M
+```
+
+- 占用 ≥80% 时环转琥珀色，≥95% 转红；其余时间与上下文仪表同色。
+- 显存在无法确定上限时（核显共享显存）**不画环**，只显示已用容量。
+
+## 平台支持
+
+| 平台 | CPU / 内存 | GPU / 显存 |
+| --- | --- | --- |
+| Windows | 支持 | 支持，走系统自带的 GPU 性能计数器，**不需要 CUDA 或 NVIDIA 驱动**，Intel / AMD / NVIDIA 通用 |
+| Linux | 支持 | 存在 `nvidia-smi` 时支持 |
+| macOS | 支持 | 暂不支持，GPU 两段自动隐藏 |
+
+没有可用的 GPU 数据源时，GPU 与显存不显示，其余照常工作。
+
+## 安装
+
+```bash
+dsh plugin --profile web add dsh-load-rings
+```
+
+或从本地检出安装：
+
+```bash
+dsh plugin --profile web add link:/path/to/dsh-load-rings
+```
+
+安装后重启 `dsh web`，任意会话的输入框下方会出现这一行。
+
+## 实现说明
+
+- CPU 与内存来自 Node 的 `os` 模块，按核心时间差分计算，1 秒采样。
+- Windows 的 GPU 数据来自 `typeperf` 常驻采样的系统性能计数器
+  （`GPU Engine` / `GPU Adapter Memory`），30 秒重新枚举一次实例列表；
+  Linux 走 `nvidia-smi`。
+- 浏览端每 2 秒拉取一次，页面不可见时暂停轮询。
+- 不收集、不上报任何数据；路由只返回上表列出的资源读数。
+
+## 已知限制
+
+- 路由是只读的，但**不额外鉴权**，安全边界等同于 DSH Web 服务本身。若要对外暴露，
+  请自行在反向代理或网络层做访问控制。
+- 采集周期为秒级，用于观察趋势而非精确计费。
+- GPU 利用率取所有引擎实例中的最大值，与任务管理器口径一致；Windows 计数器每 30 秒
+  重新枚举实例，新进程的 GPU 活动最多延迟 30 秒出现。
+
+## License
+
+MIT
