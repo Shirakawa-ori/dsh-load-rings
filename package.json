@@ -1,12 +1,23 @@
 {
   "name": "dsh-load-rings",
   "version": "1.1.0",
-  "private": true,
   "type": "module",
   "scripts": {
     "check": "node scripts/check-privacy.mjs && node scripts/smoke.mjs"
   },
   "description": "Shows the CPU, memory and GPU load of the machine that runs DSH as three rings under the composer, with VRAM and exact figures in the hover panel.",
+  "author": "Shirakawa-ori",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shirakawa-ori/dsh-load-rings.git"
+  },
+  "homepage": "https://github.com/Shirakawa-ori/dsh-load-rings#readme",
+  "bugs": {
+    "url": "https://github.com/Shirakawa-ori/dsh-load-rings/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org"
+  },
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
