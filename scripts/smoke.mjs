@@ -8,7 +8,7 @@
  * gpuError "typeperf". Both are valid outcomes here; only a malformed payload
  * or a non-200 answer fails the check.
  */
-import { apply } from '../index.js'
+import { GPU_COUNTERS, apply } from '../index.js'
 
 const ROUTE = '/api/plugin/dsh-load-rings/stats'
 const SETTLE_MS = 1500
@@ -16,6 +16,9 @@ const SETTLE_MS = 1500
 const routes = new Map()
 const disposers = []
 const problems = []
+const expect = (ok, message) => {
+  if (!ok) problems.push(message)
+}
 
 apply({
   effect(fn) {
@@ -36,13 +39,17 @@ if (!route) {
   process.exit(1)
 }
 
+// typeperf needs single-backslash paths; a JS string with doubled backslashes
+// reaches it as "\\GPU Engine..." and fails with "No valid counters".
+for (const counter of GPU_COUNTERS) {
+  expect(counter.startsWith('\\GPU '), `counter path is over-escaped: ${counter}`)
+  expect(counter.includes('(*)\\'), `counter path is malformed: ${counter}`)
+}
+
 await new Promise((resolve) => setTimeout(resolve, SETTLE_MS))
 
 const response = await route.resource(new Request('http://localhost/'))
 const body = await response.json()
-const expect = (ok, message) => {
-  if (!ok) problems.push(message)
-}
 
 expect(response.status === 200, 'route did not answer 200')
 expect(

@@ -90,10 +90,10 @@ function toNumber(value) {
 // GPU: Windows performance counters (vendor neutral)
 // ---------------------------------------------------------------------------
 
-const GPU_COUNTERS = [
-  '\\\\GPU Engine(*)\\\\Utilization Percentage',
-  '\\\\GPU Adapter Memory(*)\\\\Dedicated Usage',
-  '\\\\GPU Adapter Memory(*)\\\\Shared Usage',
+export const GPU_COUNTERS = [
+  '\\GPU Engine(*)\\Utilization Percentage',
+  '\\GPU Adapter Memory(*)\\Dedicated Usage',
+  '\\GPU Adapter Memory(*)\\Shared Usage',
 ]
 
 /**
@@ -278,8 +278,11 @@ class WindowsGpuSampler {
       if (this.child === child) this.child = null
       this.gpu.fail('typeperf')
     })
-    child.on('exit', () => {
+    child.on('exit', (code) => {
       if (this.child === child) this.child = null
+      // A child that dies before printing its header never initialized (for
+      // example "No valid counters"); report it instead of hiding the section.
+      if (this.header === null && code !== 0) this.gpu.fail('typeperf')
     })
   }
 
