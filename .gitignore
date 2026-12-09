@@ -1,5 +1,6 @@
 node_modules/
 .agents/
+.agent-workspace/
 *.log
 .DS_Store
 Thumbs.db

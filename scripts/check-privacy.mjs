@@ -22,7 +22,9 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SELF = path.join(ROOT, 'scripts', 'check-privacy.mjs')
-const SKIP_DIRS = new Set(['.git', 'node_modules', '.agents'])
+// Intermediate files live here and are never committed, so they are not
+// scanned (see AGENTS.md); anything that must be published moves out first.
+const SKIP_DIRS = new Set(['.git', 'node_modules', '.agents', '.agent-workspace'])
 const REGISTRY = /\bHK(?:LM|CU|CR|U|PD):/
 
 const identity = [...new Set([os.hostname(), os.userInfo().username])]

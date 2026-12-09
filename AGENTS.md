@@ -16,6 +16,7 @@ CPU、内存、GPU、显存，悬停/点按看精确值。仓库是插件的全�
 | `test/index.test.js` | `node:test` 单元测试（解析、聚合、陈旧、CPU） |
 | `scripts/check-privacy.mjs` | 提交前的隐私/脱敏检查 |
 | `.githooks/pre-commit` | 提交时自动跑隐私检查 + 测试 |
+| `.agent-workspace/` | 中间产物目录（临时脚本、抓样、截图、草稿），被 git 忽略 |
 | `cordis.patch.yml` | bundle 加载补丁 |
 | `locale/*.json` | 插件市场元数据（标题/描述/详情链接） |
 | `docs/DETAIL.md` | 实现细节（口径、路由、错误码） |
@@ -80,6 +81,24 @@ browser (client.js)
   插件市场元数据。`t('key')` 用到的键必须存在于三份词典（有测试/脚本可自查）。
 - `index.js` 末尾的 `__internals` 只给测试用，不是公开 API，业务代码不要依赖它。
 
+## 中间产出目录
+
+仓库根目录的 `.agent-workspace/` 是 agent 与开发者的工作区，**一切中间产物都放这里**：
+
+- 临时脚本、探针、一次性验证代码；
+- 抓样文件（typeperf / nvidia-smi 输出、JSON 快照）、日志；
+- 截图、录屏、图示草稿；
+- 未完成的文档草稿、试验性补丁。
+
+约定：
+
+1. 中间产物只写进 `.agent-workspace/`，不要散落在仓库根目录或源码目录。
+2. 该目录已加入 `.gitignore`，**不提交**，也不写进 `package.json` 的 `files`。
+3. 隐私检查会跳过此目录（因为不会入库）；但**最终交付物不能只放在这里**——要进库的
+   内容必须移回源码/文档目录，再重新跑检查。
+4. 建议按 `YYYY-MM-DD-<主题>/` 分子目录，便于区分多次任务。
+5. 任务结束前清理不需要的文件；`git status` 里不应出现该目录（已被忽略）。
+
 ## 安全护栏（必须遵守）
 
 1. **只读、最小暴露**：路由只返回上表列出的负载数字。禁止新增写入、会话内容、
@@ -103,7 +122,8 @@ browser (client.js)
 2. `npm run check:privacy` —— 无真实主机名/用户名/路径/IP/令牌/图片元数据。
 3. 看图：新增或替换的图片是否包含真实主机名、路径、头像、会话内容或真实读数。
 4. 文档同步：README / docs/DETAIL.md / 路由示例 / 错误码 / 版本号（semver）。
-5. 不提交 `node_modules/`、`.agents/`、临时文件与本地探针脚本。
+5. 不提交 `node_modules/`、`.agents/`、`.agent-workspace/`、临时文件与本地探针脚本；
+   中间产物只放在 `.agent-workspace/`（已被忽略）。
 6. 提交信息用 Conventional Commits 风格（`feat:` / `fix:` / `docs:` / `chore:`）。
 
 ## 常见坑
@@ -115,5 +135,6 @@ browser (client.js)
 - **显存 total 可能为 null**（核显/虚拟适配器不报 `qwMemorySize`）：此时不画环，
   只显示已用容量。
 - **`Response.json` 需要 Node ≥ 22**；`useSyncExternalStore` 需要 React ≥ 18。
-- **本地隐私检查会扫工作区**：新增文档里出现本机路径/主机名会直接被拦下，属预期。
+- **本地隐私检查会扫工作区**（`.agent-workspace/` 除外）：新增文档里出现本机路径/
+  主机名会直接被拦下，属预期。
 - **改采样逻辑**时同时看 `readGpu()` 的陈旧分支与测试，别让 `gpuError` 语义漂移。
