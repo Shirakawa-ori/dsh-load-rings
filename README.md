@@ -57,13 +57,19 @@ DSH 进程   512M
 
 ## 安装
 
-从仓库直接安装：
+从 npm 安装：
+
+```bash
+dsh plugin --profile web add dsh-load-rings
+```
+
+也可以从仓库直接安装：
 
 ```bash
 dsh plugin --profile web add github:Shirakawa-ori/dsh-load-rings
 ```
 
-也可以使用仓库地址：
+或使用仓库地址：
 
 ```bash
 dsh plugin --profile web add https://github.com/Shirakawa-ori/dsh-load-rings
