@@ -132,8 +132,13 @@ memory.total`；多卡时利用率取最忙的一张，显存按全部显卡求�
 
 ## 开发
 
-提交前运行 `npm run check:privacy`（`.githooks/pre-commit` 会自动执行）：它检查
-工作区里是否混入真实主机名、用户名、绝对路径、IP、令牌或图片文本元数据。
+提交前运行 `npm run check`，它会依次：
+
+1. 扫描工作区，拦截真实主机名、用户名、绝对路径、IP、令牌与图片文本元数据；
+2. 用假 ctx 挂载路由并真实请求一次，校验 Client 依赖的 JSON 契约。
+
+`scripts/hooks/pre-commit` 会自动执行这两步；用
+`git config core.hooksPath scripts/hooks` 启用。
 
 ## 文件结构
 
@@ -143,3 +148,4 @@ memory.total`；多卡时利用率取最忙的一张，显存按全部显卡求�
 | `client.js` | Client 半：四个环、悬停/点按面板、i18n 词典 |
 | `cordis.patch.yml` | 插件 bundle 的加载补丁 |
 | `locale/*.json` | 插件市场的标题/描述元数据 |
+| `scripts/` | 检查脚本（隐私、Host 路由冒烟）与 pre-commit 钩子 |

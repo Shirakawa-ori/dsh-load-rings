@@ -92,7 +92,7 @@ dsh plugin --profile web add https://github.com/Shirakawa-ori/dsh-load-rings
 ## 开发
 
 ```bash
-npm run check:privacy   # 脱敏检查；pre-commit 钩子会自动执行
+npm run check   # 隐私脱敏 + Host 路由冒烟；pre-commit 钩子会自动执行
 ```
 
 ## License

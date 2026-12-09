@@ -14,7 +14,8 @@ CPU、内存、GPU、显存，悬停/点按看精确值。仓库是插件的全�
 | `index.js` | Host 半：采样、GPU 数据源、只读路由 |
 | `client.js` | Client 半：浏览器里渲染四个环与面板，含 i18n 词典 |
 | `scripts/check-privacy.mjs` | 提交前的隐私/脱敏检查 |
-| `.githooks/pre-commit` | 提交时自动跑隐私检查 |
+| `scripts/smoke.mjs` | Host 路由冒烟检查（假 ctx + 真实请求） |
+| `scripts/hooks/pre-commit` | 提交时自动跑上面两个检查 |
 | `.agent-workspace/` | 中间产物目录（临时脚本、抓样、截图、草稿），被 git 忽略 |
 | `cordis.patch.yml` | bundle 加载补丁 |
 | `locale/*.json` | 插件市场元数据（标题/描述/详情链接） |
@@ -110,13 +111,13 @@ browser (client.js)
 6. **隐私**：不要提交真实主机名、用户名、邮箱、绝对路径、IP、令牌、密钥；
    截图与示意图必须是 mock 数据（见 `assets/diagram.png` 的「示意图」标注），
    PNG 不能带文本元数据。
-7. **提交前门禁**：`npm run check:privacy` 必须通过；
-   `.githooks/pre-commit` 已把它挂到提交上（首次运行
-   `git config core.hooksPath .githooks` 启用）。
+7. **提交前门禁**：`npm run check` 必须通过（隐私 + 路由冒烟）；钩子位于
+   `scripts/hooks/pre-commit`，首次运行 `git config core.hooksPath scripts/hooks`
+   启用。
 
 ## 提交前检查清单
 
-1. `npm run check:privacy` —— 无真实主机名/用户名/路径/IP/令牌/图片元数据。
+1. `npm run check` —— 隐私检查 + Host 路由冒烟全绿。
 2. 看图：新增或替换的图片是否包含真实主机名、路径、头像、会话内容或真实读数。
 3. 文档同步：README / docs/DETAIL.md / 路由示例 / 错误码 / 版本号（semver）。
 4. 不提交 `node_modules/`、`.agents/`、`.agent-workspace/`、临时文件与本地探针脚本；
