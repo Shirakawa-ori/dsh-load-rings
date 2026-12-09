@@ -19,7 +19,7 @@ CPU、内存、GPU 与显存占用，鼠标悬停可看精确数值。
 ## 显示内容
 
 ```
-│  CPU ◯   RAM ◯   GPU ◯   vRAM 820M
+│  CPU ◯   RAM ◯   GPU ◯   vRAM ◯
 ```
 
 四个环依次对应 CPU 利用率、内存占用、GPU 利用率、显存占用，环的形状与输入框下方
@@ -29,12 +29,12 @@ CPU、内存、GPU 与显存占用，鼠标悬停可看精确数值。
 
 ```
 主机      server-a
-系统      win32/x64 · 8 核
-CPU       25%
-RAM       6.8/7.6G (90%)
+系统      linux/x64 · 16 核
+CPU       42%
+RAM       11.7/32.0G (37%)
 GPU       NVIDIA GeForce RTX 4090
-vRAM      820M 共享
-DSH 进程   458M
+vRAM      3.2/24.0G
+DSH 进程   512M
 ```
 
 - 占用 ≥80% 时环转琥珀色，≥95% 转红；其余时间与上下文仪表同色。
@@ -52,14 +52,16 @@ DSH 进程   458M
 
 ## 安装
 
+从仓库直接安装：
+
 ```bash
-dsh plugin --profile web add dsh-load-rings
+dsh plugin --profile web add github:Shirakawa-ori/dsh-load-rings
 ```
 
-或从本地检出安装：
+也可以使用仓库地址：
 
 ```bash
-dsh plugin --profile web add link:/path/to/dsh-load-rings
+dsh plugin --profile web add https://github.com/Shirakawa-ori/dsh-load-rings
 ```
 
 安装后重启 `dsh web`，任意会话的输入框下方会出现这一行。

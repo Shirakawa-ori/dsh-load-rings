@@ -84,13 +84,13 @@ window.__ModuleLoader__.load({
     const GB = 1024 * 1024 * 1024
     const MB = 1024 * 1024
 
-    /** 7.6G / 512M — one unit per reading. */
+    /** 16G / 512M — one unit per reading. */
     function amount(bytes) {
       const value = Number.isFinite(bytes) ? bytes : 0
       return value >= GB ? `${(value / GB).toFixed(1)}G` : `${Math.round(value / MB)}M`
     }
 
-    /** 7.2/7.6G — a pair sharing one unit. */
+    /** 11.7/32.0G — a pair sharing one unit. */
     function amountPair(usedBytes, totalBytes) {
       const used = Number.isFinite(usedBytes) ? usedBytes : 0
       const total = Number.isFinite(totalBytes) ? totalBytes : 0

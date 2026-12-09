@@ -24,12 +24,12 @@
 
 ```
 主机      server-a
-系统      win32/x64 · 8 核
-CPU       25%
-RAM       6.8/7.6G (90%)
+系统      linux/x64 · 16 核
+CPU       42%
+RAM       11.7/32.0G (37%)
 GPU       NVIDIA GeForce RTX 4090
-vRAM      820M 共享
-DSH 进程   458M
+vRAM      3.2/24.0G
+DSH 进程   512M
 ```
 
 - **CPU**：服务端整机使用率（按核心时间差分计算，1 秒采样）。
