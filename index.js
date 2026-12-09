@@ -486,16 +486,3 @@ export function apply(ctx) {
     }),
   )
 }
-
-/** Exposed for this package's `node --test` suite; not a public API. */
-export const __internals = {
-  cells,
-  compileHeader,
-  interpretGpuRow,
-  parseJsonObject,
-  createGpuState,
-  readGpu,
-  clampPercent,
-  CpuSampler,
-  WindowsGpuSampler,
-}

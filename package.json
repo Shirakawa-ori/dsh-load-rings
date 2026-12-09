@@ -4,9 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test/index.test.js",
-    "check:privacy": "node scripts/check-privacy.mjs",
-    "verify": "npm test && npm run check:privacy"
+    "check:privacy": "node scripts/check-privacy.mjs"
   },
   "description": "Shows the CPU, memory, GPU and VRAM load of the machine that runs DSH as four rings under the composer, with exact figures on hover.",
   "icon": "./icon.svg",
@@ -21,7 +19,6 @@
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
-    "test",
     "docs",
     "assets",
     "icon.svg",

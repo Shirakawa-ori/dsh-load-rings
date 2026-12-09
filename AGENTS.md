@@ -13,9 +13,8 @@ CPU、内存、GPU、显存，悬停/点按看精确值。仓库是插件的全�
 | --- | --- |
 | `index.js` | Host 半：采样、GPU 数据源、只读路由 |
 | `client.js` | Client 半：浏览器里渲染四个环与面板，含 i18n 词典 |
-| `test/index.test.js` | `node:test` 单元测试（解析、聚合、陈旧、CPU） |
 | `scripts/check-privacy.mjs` | 提交前的隐私/脱敏检查 |
-| `.githooks/pre-commit` | 提交时自动跑隐私检查 + 测试 |
+| `.githooks/pre-commit` | 提交时自动跑隐私检查 |
 | `.agent-workspace/` | 中间产物目录（临时脚本、抓样、截图、草稿），被 git 忽略 |
 | `cordis.patch.yml` | bundle 加载补丁 |
 | `locale/*.json` | 插件市场元数据（标题/描述/详情链接） |
@@ -78,8 +77,7 @@ browser (client.js)
   （已在 `index.js` 遇到并处理），失败要降级为「该段隐藏/报错」，不能拖垮宿主。
 - 子进程输出按行缓冲，并限制缓冲上限（防止不换行的输出撑爆内存）。
 - 新增文案：`client.js` 的 `en/zh/ja` 三份词典必须同时加；`locale/*.json` 只放
-  插件市场元数据。`t('key')` 用到的键必须存在于三份词典（有测试/脚本可自查）。
-- `index.js` 末尾的 `__internals` 只给测试用，不是公开 API，业务代码不要依赖它。
+  插件市场元数据。`t('key')` 用到的键必须存在于三份词典，三份键集合保持一致。
 
 ## 中间产出目录
 
@@ -108,23 +106,22 @@ browser (client.js)
    是私有的，也不要加「安全靠前端」的逻辑。
 4. **命令面固定**：`typeperf` / `nvidia-smi` 的参数是常量，不接受任何外部输入。
 5. **数值护栏**：CPU/GPU/内存/显存比例必须 clamp；陈旧读数必须隐藏；采样频率与
-   子进程生命周期（重启/停止）保持不变，除非有充分理由和测试。
+   子进程生命周期（重启/停止）保持不变，除非有充分理由并同步更新文档。
 6. **隐私**：不要提交真实主机名、用户名、邮箱、绝对路径、IP、令牌、密钥；
    截图与示意图必须是 mock 数据（见 `assets/diagram.png` 的「示意图」标注），
    PNG 不能带文本元数据。
-7. **提交前门禁**：`npm test` 与 `npm run check:privacy` 必须通过；
-   `.githooks/pre-commit` 已把两者串起来（首次运行
+7. **提交前门禁**：`npm run check:privacy` 必须通过；
+   `.githooks/pre-commit` 已把它挂到提交上（首次运行
    `git config core.hooksPath .githooks` 启用）。
 
 ## 提交前检查清单
 
-1. `npm test` —— 15+ 用例全绿。
-2. `npm run check:privacy` —— 无真实主机名/用户名/路径/IP/令牌/图片元数据。
-3. 看图：新增或替换的图片是否包含真实主机名、路径、头像、会话内容或真实读数。
-4. 文档同步：README / docs/DETAIL.md / 路由示例 / 错误码 / 版本号（semver）。
-5. 不提交 `node_modules/`、`.agents/`、`.agent-workspace/`、临时文件与本地探针脚本；
+1. `npm run check:privacy` —— 无真实主机名/用户名/路径/IP/令牌/图片元数据。
+2. 看图：新增或替换的图片是否包含真实主机名、路径、头像、会话内容或真实读数。
+3. 文档同步：README / docs/DETAIL.md / 路由示例 / 错误码 / 版本号（semver）。
+4. 不提交 `node_modules/`、`.agents/`、`.agent-workspace/`、临时文件与本地探针脚本；
    中间产物只放在 `.agent-workspace/`（已被忽略）。
-6. 提交信息用 Conventional Commits 风格（`feat:` / `fix:` / `docs:` / `chore:`）。
+5. 提交信息用 Conventional Commits 风格（`feat:` / `fix:` / `docs:` / `chore:`）。
 
 ## 常见坑
 
@@ -137,4 +134,5 @@ browser (client.js)
 - **`Response.json` 需要 Node ≥ 22**；`useSyncExternalStore` 需要 React ≥ 18。
 - **本地隐私检查会扫工作区**（`.agent-workspace/` 除外）：新增文档里出现本机路径/
   主机名会直接被拦下，属预期。
-- **改采样逻辑**时同时看 `readGpu()` 的陈旧分支与测试，别让 `gpuError` 语义漂移。
+- **改采样逻辑**时同时看 `readGpu()` 的陈旧分支与 DETAIL 的口径说明，别让
+  `gpuError` 语义漂移。

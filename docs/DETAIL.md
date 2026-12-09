@@ -132,12 +132,8 @@ memory.total`；多卡时利用率取最忙的一张，显存按全部显卡求�
 
 ## 开发
 
-```bash
-npm test
-```
-
-`test/index.test.js` 覆盖 PDH-CSV 解析、表头编译、引擎聚合、显存回退、陈旧判定与
-CPU 采样；`index.js` 末尾的 `__internals` 只为测试存在，不是公开 API。
+提交前运行 `npm run check:privacy`（`.githooks/pre-commit` 会自动执行）：它检查
+工作区里是否混入真实主机名、用户名、绝对路径、IP、令牌或图片文本元数据。
 
 ## 文件结构
 
@@ -147,4 +143,3 @@ CPU 采样；`index.js` 末尾的 `__internals` 只为测试存在，不是公�
 | `client.js` | Client 半：四个环、悬停/点按面板、i18n 词典 |
 | `cordis.patch.yml` | 插件 bundle 的加载补丁 |
 | `locale/*.json` | 插件市场的标题/描述元数据 |
-| `test/` | `node --test` 单元测试 |
