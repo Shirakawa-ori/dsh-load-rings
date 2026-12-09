@@ -6,7 +6,7 @@
   "scripts": {
     "check": "node scripts/check-privacy.mjs && node scripts/smoke.mjs"
   },
-  "description": "Shows the CPU, memory, GPU and VRAM load of the machine that runs DSH as four rings under the composer, with exact figures on hover.",
+  "description": "Shows the CPU, memory and GPU load of the machine that runs DSH as three rings under the composer, with VRAM and exact figures in the hover panel.",
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",

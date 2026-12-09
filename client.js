@@ -5,12 +5,10 @@
  * numbers come from the Host route the package's index.js registers, so a
  * remote browser shows the machine DSH runs on.
  *
- * Layout: a separator glyph followed by four rings — CPU, RAM, GPU, VRAM —
- * drawn exactly like the composer's context meter (14px viewBox, r 5.5, 2px
- * stroke, border-l3 track, label-tertiary arc). Rings carry the reading
- * alone; hovering the line opens a floating panel with the exact numbers.
- * VRAM is the one exception: a GPU without a known capacity exposes no ratio,
- * so its used amount is printed inline next to the open ring.
+ * Layout: three rings — CPU, RAM, GPU — drawn exactly like the composer's
+ * context meter (14px viewBox, r 5.5, 2px stroke, border-l3 track,
+ * label-tertiary arc). Rings carry the reading alone; hovering the line opens
+ * a floating panel with the exact numbers, including VRAM, which has no ring.
  *
  * The composer dock is a flex row whose last child is the context meter. Our
  * root sets `order: 1` so it paints after that meter (every other entry keeps
@@ -300,13 +298,12 @@ window.__ModuleLoader__.load({
       const mem = stats.mem ?? {}
       const gpu = stats.gpu ?? null
 
-      const metric = (key, label, percent, value) =>
+      const metric = (key, label, percent) =>
         h(
           'span',
           { key, style: s.group },
           h('span', null, label),
-          percent === null ? null : h(Ring, { percent }),
-          value === undefined ? null : h('span', null, value),
+          h(Ring, { percent }),
         )
 
       const children = [
@@ -315,18 +312,7 @@ window.__ModuleLoader__.load({
         metric('ram', t('ram'), Number(mem.usage ?? 0)),
       ]
 
-      if (gpu) {
-        children.push(metric('gpu', t('gpu'), Number(gpu.usage ?? 0)))
-        const used = gpu.vramUsedBytes ?? 0
-        const total = gpu.vramTotalBytes ?? 0
-        // Without a capacity there is no ratio to draw, so the ring is omitted
-        // and only the used amount is printed.
-        children.push(
-          total > 0
-            ? metric('vram', t('vram'), ratio(used, total))
-            : metric('vram', t('vram'), null, amount(used)),
-        )
-      }
+      if (gpu) children.push(metric('gpu', t('gpu'), Number(gpu.usage ?? 0)))
 
       const rows = [
         [t('host'), host.hostname ?? '—'],

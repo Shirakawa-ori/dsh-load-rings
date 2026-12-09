@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-label="Four rings under the composer, with a hover panel">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-label="Three rings under the composer, with a hover panel">
   <rect width="1080" height="540" fill="#FFFFFF"/>
 
   <!-- composer card -->
@@ -31,11 +31,6 @@
     <circle cx="854" cy="198" r="9" fill="none" stroke="#CBD2DB" stroke-width="3"/>
     <circle cx="854" cy="198" r="9" fill="none" stroke="#3E86BE" stroke-width="3" stroke-linecap="round"
             stroke-dasharray="11.3 56.5" transform="rotate(-90 854 198)"/>
-
-    <text x="882" y="205">vRAM</text>
-    <circle cx="942" cy="198" r="9" fill="none" stroke="#CBD2DB" stroke-width="3"/>
-    <circle cx="942" cy="198" r="9" fill="none" stroke="#3E86BE" stroke-width="3" stroke-linecap="round"
-            stroke-dasharray="7.3 56.5" transform="rotate(-90 942 198)"/>
   </g>
 
   <!-- hover panel -->
@@ -56,11 +51,12 @@
 
   <!-- caption -->
   <g font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="16" fill="#9AA3AF">
-    <text x="70" y="300">四个环依次是</text>
-    <text x="70" y="326">CPU / RAM / GPU / vRAM</text>
-    <text x="70" y="364">数据取自运行 DSH 的机器，</text>
-    <text x="70" y="390">远程浏览器看到的是服务端，</text>
-    <text x="70" y="416">不是访客自己的电脑。</text>
-    <text x="70" y="452">示意图，非真实界面截图。</text>
+    <text x="70" y="300">三个环依次是</text>
+    <text x="70" y="326">CPU / RAM / GPU</text>
+    <text x="70" y="352">显存只在悬停面板里</text>
+    <text x="70" y="386">数据取自运行 DSH 的机器，</text>
+    <text x="70" y="412">远程浏览器看到的是服务端，</text>
+    <text x="70" y="438">不是访客自己的电脑。</text>
+    <text x="70" y="474">示意图，非真实界面截图。</text>
   </g>
 </svg>

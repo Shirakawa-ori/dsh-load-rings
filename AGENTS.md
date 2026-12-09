@@ -5,14 +5,14 @@
 
 ## 这个仓库是什么
 
-DSH（DeepSeek Harness）插件：在输入框下方用四个环显示 **运行 DSH 的那台机器** 的
-CPU、内存、GPU、显存，悬停/点按看精确值。仓库是插件的全部源码，没有构建步骤，
+DSH（DeepSeek Harness）插件：在输入框下方用三个环显示 **运行 DSH 的那台机器** 的
+CPU、内存、GPU 占用，悬停/点按看显存与精确值。仓库是插件的全部源码，没有构建步骤，
 没有运行时依赖。
 
 | 路径 | 作用 |
 | --- | --- |
 | `index.js` | Host 半：采样、GPU 数据源、只读路由 |
-| `client.js` | Client 半：浏览器里渲染四个环与面板，含 i18n 词典 |
+| `client.js` | Client 半：浏览器里渲染三个环与面板，含 i18n 词典 |
 | `scripts/check-privacy.mjs` | 提交前的隐私/脱敏检查 |
 | `scripts/smoke.mjs` | Host 路由冒烟检查（假 ctx + 真实请求） |
 | `scripts/hooks/pre-commit` | 提交时自动跑上面两个检查 |
@@ -34,7 +34,7 @@ DSH host process
                                   ▼
 browser (client.js)
   useStats() 每 2s 轮询；页面隐藏暂停；5s 超时
-  Sysmon → 四个 Ring + hover/tap 面板
+  Sysmon → 三个 Ring + hover/tap 面板
 ```
 
 - **为什么分两半**：浏览器读不到服务端硬件，所以采样必须在 Host 进程里做，浏览器
@@ -45,7 +45,7 @@ browser (client.js)
   的引擎（等价于任务管理器思路）。显存按适配器求和，独显优先，否则用共享显存。
 - **虚拟显示适配器**（远程桌面/投屏驱动）既不能命名 GPU 也不能计入显存总量。
 - **陈旧**：GPU 读数超过 15 秒没更新就置空并给 `gpuError: "stale"`，前端隐藏
-  GPU 两个环，不把旧值当当前值。
+  GPU 环，不把旧值当当前值。
 - **布局**：条款挂在 `conversation.composer.dock`，`order: 4`；根元素 `order: 1`
   是为了排在内置的 ContextMeter（dock 的最后一个直接子节点，不是 slot）之后。
 
@@ -130,8 +130,8 @@ browser (client.js)
   slot，所以插件只能靠 CSS `order` 排到它右边。
 - **typeperf 列集合在启动时固定**，所以每 30 秒重启一次重新枚举实例；新进程的 GPU
   活动最多延迟 30 秒出现，重启本身有约 1 秒空档。
-- **显存 total 可能为 null**（核显/虚拟适配器不报 `qwMemorySize`）：此时不画环，
-  只显示已用容量。
+- **显存 total 可能为 null**（核显/虚拟适配器不报 `qwMemorySize`）：面板只显示已用
+  容量并标注「共享」。
 - **`Response.json` 需要 Node ≥ 22**；`useSyncExternalStore` 需要 React ≥ 18。
 - **本地隐私检查会扫工作区**（`.agent-workspace/` 除外）：新增文档里出现本机路径/
   主机名会直接被拦下，属预期。

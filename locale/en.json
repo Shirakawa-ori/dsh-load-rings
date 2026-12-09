@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Server load rings",
-    "description": "Shows the CPU, memory, GPU and VRAM load of the machine that runs DSH as four rings under the composer, with exact figures on hover. A remote browser therefore shows the server's hardware, not the visitor's.",
+    "description": "Shows the CPU, memory and GPU load of the machine that runs DSH as three rings under the composer, with VRAM and exact figures in the hover panel. A remote browser therefore shows the server's hardware, not the visitor's.",
     "detail": "docs/DETAIL.md"
   }
 }
