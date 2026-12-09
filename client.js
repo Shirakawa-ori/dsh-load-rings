@@ -40,6 +40,7 @@ window.__ModuleLoader__.load({
         ram: 'RAM',
         gpu: 'GPU',
         vram: 'VRAM',
+        model: 'Model',
         host: 'Host',
         system: 'System',
         cores: 'cores',
@@ -57,6 +58,7 @@ window.__ModuleLoader__.load({
         ram: 'RAM',
         gpu: 'GPU',
         vram: 'vRAM',
+        model: '型号',
         host: '主机',
         system: '系统',
         cores: '核',
@@ -74,6 +76,7 @@ window.__ModuleLoader__.load({
         ram: 'RAM',
         gpu: 'GPU',
         vram: 'VRAM',
+        model: '型番',
         host: 'ホスト',
         system: 'システム',
         cores: 'コア',
@@ -332,7 +335,10 @@ window.__ModuleLoader__.load({
         [t('ram'), `${pair(mem.usedBytes, mem.totalBytes)} (${Math.round(mem.usage ?? 0)}%)`],
       ]
       if (gpu) {
-        rows.push([t('gpu'), gpu.name ?? (gpu.vramShared ? t('integrated') : t('discrete'))])
+        // The ring already shows the ratio; the panel repeats it as a number
+        // and keeps the adapter name on its own row.
+        rows.push([t('gpu'), `${Math.round(gpu.usage ?? 0)}%`])
+        rows.push([t('model'), gpu.name ?? (gpu.vramShared ? t('integrated') : t('discrete'))])
         const used = gpu.vramUsedBytes ?? 0
         const total = gpu.vramTotalBytes ?? 0
         rows.push([

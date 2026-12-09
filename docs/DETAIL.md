@@ -28,10 +28,14 @@
 系统      linux/x64 · 16 核
 CPU       42%
 RAM       11.7/32.0G (37%)
-GPU       NVIDIA GeForce RTX 4090
+GPU       12%
+型号      NVIDIA GeForce RTX 4090
 vRAM      3.2/24.0G (13%)
 DSH 进程   512M
 ```
+
+面板逐行对应：主机名、系统与核数、CPU 使用率、内存占用、GPU 使用率、显卡型号、
+显存占用、DSH 进程 RSS。
 
 占用达到 80% 时环转为琥珀色，95% 时转为红色；其余时间与上下文仪表同色。
 

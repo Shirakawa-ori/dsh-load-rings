@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470" role="img" aria-label="Four rings under the composer, with a hover panel">
-  <rect width="1080" height="470" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-label="Four rings under the composer, with a hover panel">
+  <rect width="1080" height="540" fill="#FFFFFF"/>
 
   <!-- composer card -->
   <rect x="70" y="54" width="940" height="96" rx="18" fill="#FFFFFF" stroke="#CBD2DB" stroke-width="2" stroke-dasharray="7 7"/>
@@ -34,19 +34,23 @@
 
     <text x="882" y="205">vRAM</text>
     <circle cx="942" cy="198" r="9" fill="none" stroke="#CBD2DB" stroke-width="3"/>
-    <text x="960" y="205">820M</text>
+    <circle cx="942" cy="198" r="9" fill="none" stroke="#3E86BE" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="7.3 56.5" transform="rotate(-90 942 198)"/>
   </g>
 
   <!-- hover panel -->
   <path d="M 760 216 L 760 272" stroke="#CBD2DB" stroke-width="1.5" stroke-dasharray="4 4"/>
   <g font-family="Microsoft YaHei, Segoe UI, sans-serif">
-    <rect x="620" y="276" width="390" height="164" rx="10" fill="#F7F8FA" stroke="#DDE2E8" stroke-width="1.5"/>
+    <rect x="620" y="276" width="390" height="250" rx="10" fill="#F7F8FA" stroke="#DDE2E8" stroke-width="1.5"/>
     <g font-size="16" fill="#6B7280">
       <text x="644" y="308">主机</text><text x="986" y="308" text-anchor="end" fill="#374151">server-a</text>
       <text x="644" y="336">系统</text><text x="986" y="336" text-anchor="end" fill="#374151">linux/x64 · 16 核</text>
       <text x="644" y="364">CPU</text><text x="986" y="364" text-anchor="end" fill="#374151">42%</text>
       <text x="644" y="392">RAM</text><text x="986" y="392" text-anchor="end" fill="#374151">11.7/32.0G (37%)</text>
-      <text x="644" y="420">GPU</text><text x="986" y="420" text-anchor="end" fill="#374151">NVIDIA GeForce RTX 4090</text>
+      <text x="644" y="420">GPU</text><text x="986" y="420" text-anchor="end" fill="#374151">12%</text>
+      <text x="644" y="448">型号</text><text x="986" y="448" text-anchor="end" fill="#374151">NVIDIA GeForce RTX 4090</text>
+      <text x="644" y="476">vRAM</text><text x="986" y="476" text-anchor="end" fill="#374151">3.2/24.0G (13%)</text>
+      <text x="644" y="504">DSH 进程</text><text x="986" y="504" text-anchor="end" fill="#374151">512M</text>
     </g>
   </g>
 
