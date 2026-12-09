@@ -1,8 +1,13 @@
 {
   "name": "dsh-load-rings",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
+  "scripts": {
+    "test": "node test/index.test.js",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "verify": "npm test && npm run check:privacy"
+  },
   "description": "Shows the CPU, memory, GPU and VRAM load of the machine that runs DSH as four rings under the composer, with exact figures on hover.",
   "icon": "./icon.svg",
   "exports": {
@@ -16,6 +21,7 @@
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
+    "test",
     "docs",
     "assets",
     "icon.svg",
