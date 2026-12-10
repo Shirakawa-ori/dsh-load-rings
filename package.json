@@ -1,6 +1,6 @@
 {
   "name": "dsh-load-rings",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "scripts": {
     "check": "node scripts/check-privacy.mjs && node scripts/smoke.mjs",
