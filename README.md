@@ -58,7 +58,8 @@ DSH 进程   512M
 | Linux | 支持 | 存在 `nvidia-smi` 时支持 |
 | macOS | 支持 | 暂不支持，GPU 两段自动隐藏 |
 
-没有可用的 GPU 数据源时，GPU 与显存不显示，其余照常工作。
+没有可用的 GPU 数据源时，GPU 与显存不显示，其余照常工作；原因排查见
+[故障排除](#故障排除)。
 
 ## 安装
 
@@ -112,6 +113,38 @@ dsh plugin --profile web remove dsh-load-rings
 - GPU 口径与任务管理器同思路（最忙引擎），但驱动实例命名、多显卡等情况下可能有
   几个百分点的出入；Windows 计数器每 30 秒重新枚举实例，新进程的 GPU 活动最多延迟
   30 秒出现。
+
+## 故障排除
+
+### GPU 环不见了，面板显示「GPU 不可用」
+
+Windows 上的 GPU 读数全部来自系统性能计数器（PDH）。**PDH 坏了或被禁用时
+`typeperf` 拉不起计数器，GPU 段就会整段消失**——但 CPU 与 RAM 照常显示，因为它们
+来自 Node 的 `os` 模块，和计数器无关。
+
+症状：只剩两个环；悬停面板的 GPU 行写着「GPU 不可用」；路由返回
+`gpu: null` 且 `gpuError: "typeperf"`。
+
+先确认是计数器本身的问题，而不是插件：
+
+```powershell
+typeperf "\GPU Engine(*)\Utilization Percentage" -sc 1
+```
+
+正常会打印表头加一行数据。如果报 `No valid counters` /「找不到有效的计数器」，
+就是 PDH 坏了。常见的三种情况：
+
+- **性能计数器被关掉**：优化工具或组策略会写
+  `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib` 下的
+  `Disable Performance Counters`，存在且不为 0 即禁用；删掉这个值或置 0。
+- **计数器库损坏**：以管理员身份运行 `lodctr /R` 重建（必要时再跑一次），
+  再试 `winmgmt /resyncperf`，然后重启系统。
+- **进程无法启动子进程**：DSH 跑在受限进程树（服务账户、某些沙箱）里时，
+  `typeperf` 会被直接拒绝启动，表现完全相同。
+
+修好后**不需要重启 DSH**：插件每 30 秒会重新拉起一次 `typeperf`，读数会自己回来。
+如果 `typeperf` 手动跑得通、这里却仍然没有 GPU，请带上路由返回的 JSON
+（`GET /api/plugin/dsh-load-rings/stats`）提 issue。
 
 ## 开发
 
