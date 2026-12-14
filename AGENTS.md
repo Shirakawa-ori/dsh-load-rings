@@ -20,6 +20,7 @@ CPU、内存、GPU 占用，悬停/点按看显存与精确值。仓库是插件
 | `.agent-workspace/` | 中间产物目录（临时脚本、抓样、截图、草稿），被 git 忽略 |
 | `cordis.patch.yml` | bundle 加载补丁 |
 | `locale/*.json` | 插件市场元数据（标题/描述/详情链接） |
+| `screenshots.json` | 商店/目录的截图清单（仓库内相对路径的数组），随包发布 |
 | `docs/DETAIL.md` | 实现细节（口径、路由、错误码） |
 | `assets/` | 示意图与图标（必须是 mock 数据） |
 
@@ -122,7 +123,8 @@ browser (client.js)
 ## 提交前检查清单
 
 1. `npm run check` —— 隐私检查 + Host 路由冒烟全绿。
-2. 看图：新增或替换的图片是否包含真实主机名、路径、头像、会话内容或真实读数。
+2. 看图：新增或替换的图片是否包含真实主机名、路径、头像、会话内容或真实读数；
+   换掉示意图时同步 `screenshots.json` 里的条目。
 3. 文档同步：README 三份语言版本 / docs/DETAIL.md / 路由示例 / 错误码 /
    版本号（semver）/ `engines.dsh`（换了 DSH 版本后要重新核对并放宽范围）。
 4. 不提交 `node_modules/`、`.agents/`、`.agent-workspace/`、临时文件与本地探针脚本；
