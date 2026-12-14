@@ -120,7 +120,8 @@ browser (client.js)
 
 1. `npm run check` —— 隐私检查 + Host 路由冒烟全绿。
 2. 看图：新增或替换的图片是否包含真实主机名、路径、头像、会话内容或真实读数。
-3. 文档同步：README / docs/DETAIL.md / 路由示例 / 错误码 / 版本号（semver）。
+3. 文档同步：README / docs/DETAIL.md / 路由示例 / 错误码 / 版本号（semver）/
+   `engines.dsh`（换了 DSH 版本后要重新核对并放宽范围）。
 4. 不提交 `node_modules/`、`.agents/`、`.agent-workspace/`、临时文件与本地探针脚本；
    中间产物只放在 `.agent-workspace/`（已被忽略）。
 5. 提交信息用 Conventional Commits 风格（`feat:` / `fix:` / `docs:` / `chore:`）。
@@ -138,3 +139,9 @@ browser (client.js)
   主机名会直接被拦下，属预期。
 - **改采样逻辑**时同时看 `readGpu()` 的陈旧分支与 DETAIL 的口径说明，别让
   `gpuError` 语义漂移。
+- **`engines.dsh` 是硬门槛**：范围不含运行版本时 DSH 会拒绝加载整个 bundle，行在
+  插件列表里显示 `incompatible-version`；预发布版本也参与匹配，所以升到
+  `0.3.0-rc.N` 后要用 `<0.4.0-0` 这类上界一次覆盖整条线。
+- **路由准入随 DSH 变**：`webServer.register` 从 0.2.2-rc.2 起默认 `auth: 'required'`，
+  插件不写 `auth` 就跟随 DSH 默认策略；未登录探测得到 401 属正常，不要据此判断路由
+  没注册。
