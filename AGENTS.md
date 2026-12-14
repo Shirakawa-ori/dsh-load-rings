@@ -73,13 +73,16 @@ browser (client.js)
 - Host 是普通 Node ESM；Client 是 `window.__ModuleLoader__.load({ factory })` 的
   模块工厂，用 `require('react')`，**不要用 JSX**（没有构建步骤）。
 - **不要引入依赖或构建/打包步骤**；能用标准库就用标准库。
-- 注释解释 *为什么*，代码注释用英文；文档（README/DETAIL/AGENTS）用中文。
+- 注释解释 *为什么*，代码注释用英文；文档以中文为主（README 另有 en/ja 译本，见下条）。
 - 所有进 UI 的数字先 clamp（0–100、显存百分比）；采样计时器一律 `.unref()`。
 - 子进程必须 `try/catch`：受限进程树里 `spawn`/`execFile` 会**同步抛** `EPERM`
   （已在 `index.js` 遇到并处理），失败要降级为「该段隐藏/报错」，不能拖垮宿主。
 - 子进程输出按行缓冲，并限制缓冲上限（防止不换行的输出撑爆内存）。
 - 新增文案：`client.js` 的 `en/zh/ja` 三份词典必须同时加；`locale/*.json` 只放
   插件市场元数据。`t('key')` 用到的键必须存在于三份词典，三份键集合保持一致。
+- **README 三语同步**：`README.md`（中文，默认）、`README.en.md`（English）、
+  `README.ja.md`（日本語）内容一一对应；改一份就同步另外两份，顶部语言切换行保持
+  一致（当前语言用纯文本，其余做链接），文内锚点按各自语言的标题写。
 
 ## 中间产出目录
 
@@ -120,8 +123,8 @@ browser (client.js)
 
 1. `npm run check` —— 隐私检查 + Host 路由冒烟全绿。
 2. 看图：新增或替换的图片是否包含真实主机名、路径、头像、会话内容或真实读数。
-3. 文档同步：README / docs/DETAIL.md / 路由示例 / 错误码 / 版本号（semver）/
-   `engines.dsh`（换了 DSH 版本后要重新核对并放宽范围）。
+3. 文档同步：README 三份语言版本 / docs/DETAIL.md / 路由示例 / 错误码 /
+   版本号（semver）/ `engines.dsh`（换了 DSH 版本后要重新核对并放宽范围）。
 4. 不提交 `node_modules/`、`.agents/`、`.agent-workspace/`、临时文件与本地探针脚本；
    中间产物只放在 `.agent-workspace/`（已被忽略）。
 5. 提交信息用 Conventional Commits 风格（`feat:` / `fix:` / `docs:` / `chore:`）。

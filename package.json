@@ -35,6 +35,8 @@
     "assets",
     "icon.svg",
     "README.md",
+    "README.en.md",
+    "README.ja.md",
     "LICENSE"
   ],
   "dsh": {

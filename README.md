@@ -1,3 +1,5 @@
+[English](README.en.md) | [日本語](README.ja.md) | 中文
+
 # dsh-load-rings
 
 [![npm](assets/badges/npm.svg)](https://www.npmjs.com/package/dsh-load-rings)
