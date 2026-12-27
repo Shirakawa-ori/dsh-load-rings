@@ -145,8 +145,9 @@ browser (client.js)
 - **改采样逻辑**时同时看 `readGpu()` 的陈旧分支与 DETAIL 的口径说明，别让
   `gpuError` 语义漂移。
 - **`engines.dsh` 是硬门槛**：范围不含运行版本时 DSH 会拒绝加载整个 bundle，行在
-  插件列表里显示 `incompatible-version`；预发布版本也参与匹配，所以升到
-  `0.3.0-rc.N` 后要用 `<0.4.0-0` 这类上界一次覆盖整条线。
+  插件列表里显示 `incompatible-version`。这里只写最低版本（`>=0.2.2-alpha.2`），
+  **不设上界**，否则新版本 DSH 一发布就会被声明挡掉；升到新版本时重新核对兼容性，
+  真遇到不兼容的接口再提高最低版本。
 - **路由准入随 DSH 变**：`webServer.register` 从 0.2.2-rc.2 起默认 `auth: 'required'`，
   插件不写 `auth` 就跟随 DSH 默认策略；未登录探测得到 401 属正常，不要据此判断路由
   没注册。

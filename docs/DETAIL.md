@@ -128,9 +128,10 @@ memory.total`；多卡时利用率取最忙的一张，显存按全部显卡求�
 | Linux | 支持 | `nvidia-smi` 存在时支持 |
 | macOS | 支持 | 暂不支持（GPU 段自动隐藏） |
 
-`engines.dsh` 声明 `>=0.2.2-alpha.2 <0.4.0-0`：0.2 线与 0.3 线（含 `0.3.0` 的
-预发布版本）都接受，0.4 及其预发布不接受。在 `0.3.0-rc.1` 上核对过宿主
-`webServer.register`、`conversation.composer.dock` slot 与 locale 接口，代码无需改动。
+`engines.dsh` 只声明最低版本 `>=0.2.2-alpha.2`，不设上界：0.2、0.3 及其后的版本
+（含预发布）都接受，新版本 DSH 发布时不会被版本声明挡在门外。在 `0.3.0-rc.1` 上
+核对过宿主 `webServer.register`、`conversation.composer.dock` slot 与 locale 接口，
+代码无需改动。
 
 ## 已知限制
 
